@@ -1,52 +1,75 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    NaturalPerson: 
-      $ref: "https://smart-data-models.github.io/dataModel.VerifiableCredentials/NaturalPerson/model.yaml#/NaturalPerson"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.VerifiableCredentials/NaturalPerson/swagger.yaml
 info:
-  description:  |
-    Schema of an EBSI Verifiable ID for a natural person
   title: NaturalPerson
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - NaturalPerson
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.VerifiableCredentials/NaturalPerson/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.VerifiableCredentials/NaturalPerson/examples/example-normalized.jsonld"
+  description: Schema of an EBSI Verifiable ID for a natural person
+  version: 0.0.1
+externalDocs:
+  description: NaturalPerson data model
+  url: https://github.com/smart-data-models/dataModel.VerifiableCredentials/tree/master/NaturalPerson
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getNaturalPersonEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - NaturalPerson
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/NaturalPerson'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.VerifiableCredentials/NaturalPerson/examples/example.jsonld'
+                  value:
+                  - '@context':
+                    - https://www.w3.org/2018/credentials/v1
+                    id: urn:did:123456
+                    type:
+                    - VerifiableCredential
+                    - VerifiableAttestation
+                    - VerifiableId
+                    issuer: urn:did:9999999
+                    issuanceDate: '2021-11-01T00:00:00Z'
+                    validFrom: '2021-11-01T00:00:00Z'
+                    issued: '2021-11-01T00:00:00Z'
+                    credentialSubject:
+                      id: urn:uri:123
+                      personalIdentifier: IT/DE/1234
+                      familyName: Castafiori
+                      firstName: Bianca
+                      dateOfBirth: '1930-10-01'
+                    credentialSchema:
+                      id: https://permanent.url.of/vid/naturalperson
+                      type: FullJsonSchemaValidator2021
+components:
+  schemas:
+    NaturalPerson:
+      $ref: https://smart-data-models.github.io/dataModel.VerifiableCredentials/NaturalPerson/model.yaml#/NaturalPerson

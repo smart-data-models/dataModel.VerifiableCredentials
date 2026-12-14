@@ -1,52 +1,78 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    AccreditedAttestation: 
-      $ref: "https://smart-data-models.github.io/dataModel.VerifiableCredentials/AccreditedAttestation/model.yaml#/AccreditedAttestation"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.VerifiableCredentials/AccreditedAttestation/swagger.yaml
 info:
-  description:  |
-    Schema of an EBSI Accredited Verifiable Attestation
   title: AccreditedAttestation
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - AccreditedAttestation
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.VerifiableCredentials/AccreditedAttestation/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.VerifiableCredentials/AccreditedAttestation/examples/example-normalized.jsonld"
+  description: Schema of an EBSI Accredited Verifiable Attestation
+  version: 0.0.1
+externalDocs:
+  description: AccreditedAttestation data model
+  url: https://github.com/smart-data-models/dataModel.VerifiableCredentials/tree/master/AccreditedAttestation
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getAccreditedAttestationEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - AccreditedAttestation
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/AccreditedAttestation'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.VerifiableCredentials/AccreditedAttestation/examples/example.jsonld'
+                  value:
+                  - '@context':
+                    - https://www.w3.org/2018/credentials/v1
+                    id: urn:uuid:58afcb57-81f9-4e8c-817b-01f0597d6801
+                    type:
+                    - VerifiableCredential
+                    - VerifiableAttestation
+                    - AccreditedVerifiableAttestation
+                    issuer: did:ebsi:00001234
+                    issuanceDate: '2021-11-01T00:00:00Z'
+                    validFrom: '2021-11-01T00:00:00Z'
+                    expirationDate: '2024-06-22T14:11:44Z'
+                    issued: '2020-06-22T14:11:44Z'
+                    termsOfUse:
+                    - id: https://essif.europa.eu/accreditation/45
+                      type: VerifiableAccreditation
+                    credentialSubject:
+                      id: did:ebsi:00001235
+                    credentialStatus:
+                      id: https://essif.europa.eu/status/45
+                      type: CredentialsStatusList2020
+                    credentialSchema:
+                      id: https://api-test.ebsi.eu/trusted-schemas-registry/v2/schemas/0x4a131e78474b35ca4c93d4904cae9f2013cd53794ce521f6fcfac17ac460c6e5
+                      type: FullJsonSchemaValidator2021
+components:
+  schemas:
+    AccreditedAttestation:
+      $ref: https://smart-data-models.github.io/dataModel.VerifiableCredentials/AccreditedAttestation/model.yaml#/AccreditedAttestation
