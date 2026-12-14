@@ -24,7 +24,7 @@ NaturalPerson:
       x-ngsi:
         type: Property
     credentialStatus:
-      description: 'Contains information about how to verify the status of the Verifiable Attestation (via the Revocation and Endorsement Registry, RER)'
+      description: Contains information about how to verify the status of the Verifiable Attestation (via the Revocation and Endorsement Registry, RER)
       properties:
         id:
           description: References record in the Revocation and Endorsement Registry (RER) to enable verification of a Verifiable Attestation’s validity
@@ -140,7 +140,7 @@ NaturalPerson:
                 type: Property
             type: array
           id:
-            description: 'If present, it MUST contain a URL that points to where more information about this instance of evidence can be found'
+            description: If present, it MUST contain a URL that points to where more information about this instance of evidence can be found
             type: string
             x-ngsi:
               type: Property
@@ -164,7 +164,7 @@ NaturalPerson:
       x-ngsi:
         type: Property
     expirationDate:
-      description: 'Defines the date and time, when the Verifiable Attestation expires'
+      description: Defines the date and time, when the Verifiable Attestation expires
       format: date-time
       type: string
       x-ngsi:
@@ -176,7 +176,7 @@ NaturalPerson:
       x-ngsi:
         type: Property
     issuanceDate:
-      description: 'Defines the date and time, when the Verifiable Attestation becomes valid'
+      description: Defines the date and time, when the Verifiable Attestation becomes valid
       format: date-time
       type: string
       x-ngsi:
@@ -197,7 +197,7 @@ NaturalPerson:
       description: Contains information about the proof
       properties:
         created:
-          description: 'Defines the date and time, when the proof has been created'
+          description: Defines the date and time, when the proof has been created
           format: date-time
           type: string
           x-ngsi:
@@ -239,13 +239,13 @@ NaturalPerson:
       x-ngsi:
         type: Property
     validFrom:
-      description: 'Defines the date and time, when the Verifiable Attestation becomes valid'
+      description: Defines the date and time, when the Verifiable Attestation becomes valid
       format: date-time
       type: string
       x-ngsi:
         type: Property
     validUntil:
-      description: 'Defines the date and time, when the Verifiable Attestation expires'
+      description: Defines the date and time, when the Verifiable Attestation expires
       format: date-time
       type: string
       x-ngsi:
@@ -254,8 +254,8 @@ NaturalPerson:
     - credentialSubject
   type: object
   x-derived-from: https://ec.europa.eu/digital-building-blocks/code/projects/EBSI/repos/json-schema/browse/schemas/ebsi-vid/natural-person/2022-11/schema.json
-  x-disclaimer: 'Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2022 Contributors to Smart Data Models Program'
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.VerifiableCredentials/blob/master/NaturalPerson/LICENSE.md
-  x-model-schema: ""
-  x-model-tags: 'EBSI, Verifiable Credentials'
+  x-model-schema: https://smart-data-models.github.io/dataModel.VerifiableCredentials/NaturalPerson/schema.json
+  x-model-tags: EBSI, Verifiable Credentials
   x-version: 0.0.1

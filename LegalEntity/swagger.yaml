@@ -1,52 +1,96 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    LegalEntity: 
-      $ref: "https://smart-data-models.github.io/dataModel.VerifiableCredentials/LegalEntity/model.yaml#/LegalEntity"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.VerifiableCredentials/LegalEntity/swagger.yaml
 info:
-  description:  |
-    Schema of an EBSI Verifiable ID for a legal entity
   title: LegalEntity
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - LegalEntity
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.VerifiableCredentials/LegalEntity/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.VerifiableCredentials/LegalEntity/examples/example-normalized.jsonld"
+  description: Schema of an EBSI Verifiable ID for a legal entity
+  version: 0.0.1
+externalDocs:
+  description: LegalEntity data model
+  url: https://github.com/smart-data-models/dataModel.VerifiableCredentials/tree/master/LegalEntity
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getLegalEntityEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - LegalEntity
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/LegalEntity'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.VerifiableCredentials/LegalEntity/examples/example.jsonld'
+                  value:
+                  - '@context':
+                    - https://www.w3.org/2018/credentials/v1
+                    - https://europa.eu/schemas/v-id/2020/v1
+                    - https://europa.eu/schemas/eidas/2020/v1
+                    id: urn:did:123456
+                    type:
+                    - VerifiableCredential
+                    - VerifiableAttestation
+                    issuer: did:ebsi:2757945549477fc571663bee12042873fe555b674bd294a3
+                    issuanceDate: '2019-06-22T14:11:44Z'
+                    validFrom: '2019-06-22T14:11:44Z'
+                    issued: '2019-06-22T14:11:44Z'
+                    credentialSubject:
+                      id: did:ebsi:2659b154a445434a39d91149ead3bd993cb99fd5e78281b7
+                      identifier:
+                      - schemeID: SHACL
+                        value: SHACL ID 1
+                        id: http://student.id/41231232
+                      legalName: Example Company
+                    credentialStatus:
+                      id: https://europa.eu/status/identity#1dee355d-0432-4910-ac9c-70d89e8d674e
+                      type: CredentialStatusList2020
+                    credentialSchema:
+                      id: https://europa.eu/tsr-vid/verifiableid1.json
+                      type: FullJsonSchemaValidator2021
+                    evidence:
+                    - id: https://europa.eu/tsr-vid/evidence/f2aeec97-fc0d-42bf-8ca7-0548192d4231
+                      type:
+                      - DocumentVerification
+                      verifier: did:ebsi:2e81454f76775c687694ee6772a17796436768a30e289555
+                      evidenceDocument:
+                      - Passport
+                      subjectPresence: Physical
+                      documentPresence:
+                      - Physical
+                    proof:
+                      type: EidasSeal2021
+                      created: '2019-06-22T14:11:44Z'
+                      proofPurpose: assertionMethod
+                      verificationMethod: did:ebsi:2757945549477fc571663bee12042873fe555b674bd294a3#2368332668
+                      jws: HG21J4fdlnBvBA+y6D...amP7O=
+components:
+  schemas:
+    LegalEntity:
+      $ref: https://smart-data-models.github.io/dataModel.VerifiableCredentials/LegalEntity/model.yaml#/LegalEntity

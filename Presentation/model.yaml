@@ -15,7 +15,7 @@ Presentation:
           x-ngsi:
             type: Property
         created:
-          description: 'Defines the date and time, when the proof has been created'
+          description: Defines the date and time, when the proof has been created
           format: date-time
           type: string
           x-ngsi:
@@ -66,54 +66,72 @@ Presentation:
       description: Contains the personal information intended to be shared
       items:
         oneOf:
-          - credentialSubject:
-              dateOfBirth:
-                description: Property. Description to be completed
-                format: Date
-                type: string
-              familyName:
-                description: Property. Description to be completed
-                type: string
-              firstName:
-                description: Property. Description to be completed
-                type: string
+          - credentialSchema:
+              description: Description to be completed
+              properties:
+                id:
+                  description: Description to be completed
+                  type: string
+                  x-ngsi:
+                    type: Property
+                type:
+                  description: Description to be completed
+                  type: string
+                  x-ngsi:
+                    type: Property
+              type: object
+              x-ngsi:
+                type: Property
+            properties:
+              credentialSubject:
+                dateOfBirth:
+                  description: Property. Description to be completed
+                  format: Date
+                  type: string
+                familyName:
+                  description: Property. Description to be completed
+                  type: string
+                firstName:
+                  description: Property. Description to be completed
+                  type: string
+                id:
+                  description: Property. Description to be completed
+                  format: uri
+                  type: string
+                personalIdentifier:
+                  description: Property. Description to be completed
+                  type: string
               id:
-                description: Property. Description to be completed
+                description: Description to be completed
                 format: uri
                 type: string
-              personalIdentifier:
-                description: Property. Description to be completed
+                x-ngsi:
+                  type: Property
+              issuanceDate:
+                description: Description to be completed
+                format: date-time
                 type: string
-            id:
-              description: Description to be completed
-              format: uri
-              type: string
-              x-ngsi:
-                type: Property
-            issuanceDate:
-              description: Description to be completed
-              format: date-time
-              type: string
-              x-ngsi:
-                type: Property
-            issuer:
-              description: Description to be completed
-              type: string
-              x-ngsi:
-                type: Property
-            type:
-              description: Description to be completed
-              items:
+                x-ngsi:
+                  type: Property
+              issuer:
+                description: Description to be completed
                 type: string
-              type: array
-              x-ngsi:
-                type: Property
-            validFrom:
-              description: Description to be completed
-              format: date-time
-              type: string
-              x-ngsi:
-                type: Property
+                x-ngsi:
+                  type: Property
+              type:
+                description: Description to be completed
+                items:
+                  type: string
+                type: array
+                x-ngsi:
+                  type: Property
+              validFrom:
+                description: Description to be completed
+                format: date-time
+                type: string
+                x-ngsi:
+                  type: Property
+            type: object
           - type: string
       type: array
       x-ngsi:
@@ -124,8 +142,8 @@ Presentation:
     - verifiableCredential
   type: object
   x-derived-from: https://ec.europa.eu/digital-building-blocks/code/projects/EBSI/repos/json-schema/browse/schemas/ebsi-presentation/2022-11/schema.json
-  x-disclaimer: 'Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2022 Contributors to Smart Data Models Program'
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.VerifiableCredentials/blob/master/Presentation/LICENSE.md
-  x-model-schema: ""
-  x-model-tags: 'EBSI, Verifiable Credentials'
+  x-model-schema: https://smart-data-models.github.io/dataModel.VerifiableCredentials/Presentation/schema.json
+  x-model-tags: EBSI, Verifiable Credentials
   x-version: 0.0.1
